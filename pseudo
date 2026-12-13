@@ -1,0 +1,58 @@
+FUNKTION random():
+    RETURNER et tilfældigt helt tal fra 0 til 10
+
+VÆGTE:
+    vLikes       = 0,005
+    vKommentarer = 0,08
+    vDelinger    = 0,08
+    vkategori    = 10
+
+DATA:
+    video = liste med 8 videoer
+            hver video har: 
+            video (nummer), 
+            kategori, 
+            likes, 
+            kommentarer,
+            delinger,
+            visninger
+
+    profile = to profiler, p1 og p2
+              hver profil har en interesse for hver kategori:
+              mode, mad, skønhed, tech, husartikler
+              hver interesse = random()
+
+FUNKTION score(video, profil):
+    interesse = profil[videoens kategori]
+    RETURNER vkategori * interesse
+           + vLikes * videoens likes
+           + vDelinger * videoens delinger
+           + vKommentarer * videoens kommentarer
+
+FUNKTION vis(navn):
+    liste = tom liste
+    FOR HVER video I video:
+        score = score(video, profile[navn])
+        tilføj (video, kategori, score) til liste
+    sortér liste fra højeste til laveste score
+    vis profilens interesser
+    vis liste
+
+FUNKTION s(navn, kategori, værdi):
+    HVIS værdi < 0 ELLER værdi > 10:
+        STOP
+    profile[navn][kategori] = værdi
+    vis(navn)
+
+FUNKTION forskel():
+    liste = tom liste
+    FOR HVER video I video:
+        f = |score(video, p1) − score(video, p2)|
+        tilføj (video, kategori, f) til liste
+    sortér liste fra laveste til højeste f
+    vis liste
+
+PROGRAM:
+    vis("p1")
+    vis("p2")
+    forskel()
