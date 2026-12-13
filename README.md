@@ -1,0 +1,2 @@
+# Augusta
+Simpel algoritme 
